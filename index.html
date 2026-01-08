@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Gap de Producción en Higiene</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+    background: #f4f7fa;
+    padding: 40px;
+  }
+
+  .card {
+    max-width: 520px;
+    background: #ffffff;
+    margin: auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  p.subtitle {
+    color: #555;
+    margin-bottom: 25px;
+    font-size: 15px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 15px;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #3b82f6;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #2563eb;
+  }
+
+  .result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f9fafb;
+    display: none;
+  }
+
+  .loss {
+    font-size: 22px;
+    font-weight: 700;
+    color: #dc2626;
+    margin: 10px 0;
+  }
+
+  .recovery {
+    font-size: 16px;
+    color: #166534;
+    margin-top: 10px;
+  }
+
+  .cta {
+    margin-top: 20px;
+    background: #ecfeff;
+    border: 1px solid #67e8f9;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Calculadora de Gap de Producción en Higiene</h1>
+  <p class="subtitle">
+    Descubre cuánto dinero pierde tu clínica cada año por huecos y cancelaciones en higiene.
+  </p>
+
+  <label>Tarifa horaria del higienista (€ / hora)</label>
+  <input type="number" id="rate" placeholder="Ej. 28">
+
+  <label>Horas de higiene trabajadas por semana</label>
+  <input type="number" id="hours" placeholder="Ej. 32">
+
+  <label>Huecos / cancelaciones promedio por semana</label>
+  <input type="number" id="gaps" placeholder="Ej. 3">
+
+  <label>Producción media por visita de higiene (€)</label>
+  <input type="number" id="production" placeholder="Ej. 85">
+
+  <button onclick="calculate()">Calcular mi pérdida anual</button>
+
+  <div class="result" id="resultBox">
+    <div>🚨 Estás perdiendo aproximadamente:</div>
+    <div class="loss" id="annualLoss"></div>
+
+    <div class="recovery" id="recovery"></div>
+
+    <div class="cta">
+      👉 Nuestro sistema de recordatorios automatizados reduce cancelaciones ~15%.  
+      Esto podría recuperar miles de euros al año sin aumentar personal.
+      <br><br>
+      <b>Solicita una demo y deja de perder este dinero.</b>
+    </div>
+  </div>
+</div>
+
+<script>
+function calculate() {
+  const gaps = Number(document.getElementById("gaps").value);
+  const production = Number(document.getElementById("production").value);
+
+  if (!gaps || !production) {
+    alert("Por favor, completa todos los campos.");
+    return;
+  }
+
+  const annualLoss = gaps * production * 52;
+  const recovered = annualLoss * 0.15;
+
+  document.getElementById("annualLoss").innerText =
+    annualLoss.toLocaleString("es-ES", { style: "currency", currency: "EUR" }) + " / año";
+
+  document.getElementById("recovery").innerText =
+    "💡 Con una reducción del 15% en cancelaciones podrías recuperar aprox. " +
+    recovered.toLocaleString("es-ES", { style: "currency", currency: "EUR" }) + " al año.";
+
+  document.getElementById("resultBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
